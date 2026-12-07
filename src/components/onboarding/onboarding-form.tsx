@@ -33,7 +33,7 @@ export function OnboardingForm({ defaultEmail }: { defaultEmail: string }) {
       </Field>
 
       {state?.error ? (
-        <p role="alert" className="border-2 border-ink px-3 py-2 text-sm">
+        <p role="alert" className="rounded-md border-2 border-alert bg-sheet px-3 py-2 text-sm font-semibold text-alert">
           {state.error}
         </p>
       ) : null}

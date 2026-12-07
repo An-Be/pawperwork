@@ -20,10 +20,10 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="label text-mute">
+          <h1 className="display text-[34px]">Clients</h1>
+          <p className="mt-1 text-[15px] text-mute">
             {clients.length} {search ? "matching" : ""} client{clients.length === 1 ? "" : "s"}
-          </span>
-          <h1 className="display text-4xl">Clients</h1>
+          </p>
         </div>
         {/* GET form keeps the search in the URL, so it survives a reload. */}
         <form className="flex w-full items-stretch sm:w-auto" role="search">
@@ -33,9 +33,9 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
             defaultValue={search ?? ""}
             placeholder="Name, email or pet"
             aria-label="Search clients"
-            className="min-w-0 flex-1 border-r-0 sm:w-64"
+            className="h-11 min-w-0 flex-1 rounded-r-none border-r-0 sm:w-64"
           />
-          <Button type="submit" variant="primary">
+          <Button type="submit" variant="primary" className="rounded-l-none">
             Search
           </Button>
           {search ? (
@@ -47,50 +47,52 @@ export default async function ClientsPage({ searchParams }: PageProps<"/dashboar
       </div>
 
       {clients.length === 0 ? (
-        <p className="border border-dashed border-ink p-10 text-center text-sm text-mute">
+        <p className="rounded-md border-[1.5px] border-dashed border-faint p-10 text-center text-[15px] text-mute">
           {search ? "No clients match that search." : "No clients yet. Share your intake link from the overview."}
         </p>
       ) : (
-        <div className="overflow-x-auto border border-ink">
+        <div className="overflow-x-auto rounded-md border border-manila-edge bg-sheet shadow-file">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="border-b border-ink">
+            <thead className="border-b border-rule bg-wash">
               <tr className="label text-mute">
-                <th scope="col" className="px-4 py-3 font-normal">
+                <th scope="col" className="px-4 py-3 font-semibold">
                   Client
                 </th>
-                <th scope="col" className="px-4 py-3 font-normal">
+                <th scope="col" className="px-4 py-3 font-semibold">
                   Pets
                 </th>
-                <th scope="col" className="px-4 py-3 font-normal">
-                  Vaccinations
+                <th scope="col" className="px-4 py-3 font-semibold">
+                  Vaccines
                 </th>
-                <th scope="col" className="px-4 py-3 font-normal">
+                <th scope="col" className="px-4 py-3 font-semibold">
                   Waivers
                 </th>
-                <th scope="col" className="px-4 py-3 text-right font-normal">
+                <th scope="col" className="px-4 py-3 text-right font-semibold">
                   Submitted
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-rule">
+            <tbody className="divide-y divide-rule-soft">
               {clients.map((client) => (
                 <tr key={client.id} className="hover:bg-wash">
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <Link
                       href={`/dashboard/clients/${client.id}`}
-                      className="font-medium text-ink underline-offset-4 hover:underline"
+                      className="font-bold text-ink underline-offset-4 hover:underline"
                     >
                       {client.firstName} {client.lastName}
                     </Link>
-                    <p className="truncate text-xs text-mute">{client.email}</p>
+                    <p className="truncate text-sm text-mute">{client.email}</p>
                   </td>
-                  <td className="px-4 py-3">{client.petNames.join(", ") || "—"}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">{client.petNames.join(", ") || "—"}</td>
+                  <td className="px-4 py-3.5">
                     <VaxStatusTag status={client.status} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     {client.unsignedWaivers > 0 ? (
-                      <span className="label border border-ink px-2 py-0.5">{client.unsignedWaivers} unsigned</span>
+                      <span className="inline-flex whitespace-nowrap rounded-xs border-2 border-alert px-2.5 py-1 text-[13px] font-bold leading-4 text-alert">
+                        {client.unsignedWaivers} not signed
+                      </span>
                     ) : (
                       <span className="text-mute">All signed</span>
                     )}

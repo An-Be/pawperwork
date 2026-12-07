@@ -263,8 +263,24 @@ Pair it with Clerk's Restricted sign-up mode. Flip `signupsOpen` to open both.
   `next/image` can't optimize it, and its unoptimized mode adds an inline style
   the nonce CSP blocks.
 - **Wider dashboard column** (`max-w-5xl` on `Shell`) for the client table.
-- **Monochrome for now.** This repo uses the template's design system as is;
-  Pawperwork's own branding is a follow-up (token values in `globals.css`).
+- **Its own look, not the template's monochrome.** This overrides the shared
+  "Colors come from tokens… Type is display or mono… numbered SectionLabel" rule
+  above. Source of truth: the Pawperwork design system
+  (https://claude.ai/artifact/UraizAiFLPkrrgQfMEJ5MQ); tokens live in
+  `globals.css`. In short:
+  - Colors: `paper` (page), `sheet` (cards, inputs), `wash` (wells), `ink`,
+    `mute`, `faint` (control edges, placeholders), `rule` / `rule-soft`
+    (hairlines), `manila` / `manila-edge` (one folder tab per pet file),
+    `verified` / `alert` / `pending` (status only), `pet-dog|cat|other` tints.
+  - Type: `display` utility is Young Serif (titles, headings); everything else is
+    Public Sans. `label` is the 11px uppercase field name, for file-card fields only.
+    Both fonts are bundled in `src/app/fonts` (OFL 1.1).
+  - Shape: small corners (`rounded-xs` stamps, `-sm` pet tiles, `-md` sheets and
+    inputs, `-lg` the big phone button), the `sheet` utility, `shadow-file`.
+  - Status is a stamp (`VaxStatusTag`): check mark, dashed box or solid box, so
+    colour is never the only signal. Plain words a front desk would say.
+  - `PetFile` (manila tab + sheet) and `PetTile` (initial on a species tint, never
+    a circle) in `src/components/pets/`. `SectionLabel` is a serif heading, not numbered.
 - `prisma/seed.mts` runs with `tsx --conditions=react-server` because it imports
   a `server-only` module.
 

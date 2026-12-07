@@ -21,9 +21,9 @@ export function CopyField({ value, label = "Copy" }: { value: string; label?: st
         value={value}
         onFocus={(e) => e.currentTarget.select()}
         aria-label="Link"
-        className="h-11 min-w-0 flex-1 border border-r-0 border-ink bg-wash px-3 font-mono text-sm text-ink"
+        className="h-11 min-w-0 flex-1 rounded-l-md border border-r-0 border-rule bg-sheet px-3 text-sm text-ink"
       />
-      <Button variant="primary" onClick={onCopy} aria-live="polite">
+      <Button variant="primary" onClick={onCopy} aria-live="polite" className="rounded-l-none">
         {copied ? "Copied" : label}
       </Button>
     </div>

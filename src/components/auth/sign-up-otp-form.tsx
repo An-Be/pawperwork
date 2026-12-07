@@ -115,7 +115,7 @@ export function SignUpOtpForm() {
         </Field>
 
         {message ? (
-          <p role="alert" className="border-2 border-ink px-3 py-2 text-sm">
+          <p role="alert" className="rounded-md border-2 border-alert bg-sheet px-3 py-2 text-sm font-semibold text-alert">
             {message}
           </p>
         ) : null}
@@ -152,7 +152,7 @@ export function SignUpOtpForm() {
       </Field>
 
       {message ? (
-        <p role="alert" className="border-2 border-ink px-3 py-2 text-sm">
+        <p role="alert" className="rounded-md border-2 border-alert bg-sheet px-3 py-2 text-sm font-semibold text-alert">
           {message}
         </p>
       ) : null}

@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { buttonVariants } from "@/components/ui/button";
 import { SectionLabel } from "@/components/ui/section-label";
 import { Shell } from "@/components/ui/shell";
+import { HeroFile } from "@/components/site/hero-file";
 import { site } from "@/config/site";
 import { isClerkConfigured } from "@/lib/server/env";
 
@@ -61,54 +62,59 @@ export default function LandingPage() {
   return (
     <>
       <SiteHeader right={<AuthControls clerkConfigured={isClerkConfigured()} />} />
-      <Shell width="wide">
-        <main className="flex flex-1 flex-col gap-14 py-10">
-          <section className="flex flex-col gap-5">
-            <p className="label text-mute">For groomers, boarders, daycares and walkers</p>
-            <h1 className="display text-5xl sm:text-6xl">Paperwork that keeps up with the pets.</h1>
-            <p className="text-sm text-mute">
-              Send one link. Get pet profiles, vaccination records and signed waivers back, plus an automatic nudge to
-              every owner whose paperwork is about to lapse.
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              {site.signupsOpen ? (
-                <Link href="/sign-up" className={buttonVariants({ size: "lg" })}>
-                  Set up your intake link
-                </Link>
-              ) : (
-                <ComingSoon className={buttonVariants({ size: "lg", block: true })} side="top">Set up your intake link</ComingSoon>
-              )}
-              {site.signupsOpen && (
-                <Link href="/sign-in" className={buttonVariants({ variant: "outline", size: "lg" })}>
-                  Sign in
-                </Link>
-              )}
+      <Shell width="wide" className="max-w-5xl">
+        <main className="flex flex-1 flex-col gap-16 py-12">
+          <section className="flex flex-wrap items-center gap-12">
+            <div className="flex min-w-0 flex-1 basis-96 flex-col gap-5">
+              <h1 className="display text-5xl sm:text-6xl">Every pet, on file.</h1>
+              <p className="max-w-xl text-lg leading-relaxed text-mute">
+                Send new clients one link. They fill in their pet&apos;s file, upload vaccine records and sign your
+                agreement from their phone. You see who&apos;s cleared before they walk in.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                {site.signupsOpen ? (
+                  <Link href="/sign-up" className={buttonVariants({ size: "lg" })}>
+                    Set up your intake link
+                  </Link>
+                ) : (
+                  <ComingSoon className={buttonVariants({ size: "lg", block: true })} side="top">
+                    Set up your intake link
+                  </ComingSoon>
+                )}
+                {site.signupsOpen && (
+                  <Link href="/sign-in" className={buttonVariants({ variant: "outline", size: "lg" })}>
+                    Sign in
+                  </Link>
+                )}
+              </div>
+              <p className="text-sm text-mute">
+                For groomers, boarders, daycares and walkers. Works next to the booking app you already use.
+              </p>
             </div>
+            <HeroFile />
           </section>
 
           <section>
-            <SectionLabel n="01">How it works</SectionLabel>
-            <ol className="grid border border-ink sm:grid-cols-3">
+            <SectionLabel>How it works</SectionLabel>
+            <ol className="grid gap-8 sm:grid-cols-3">
               {STEPS.map((step, index) => (
-                <li
-                  key={step.title}
-                  className="flex flex-col gap-2 border-ink p-5 not-first:border-t sm:not-first:border-t-0 sm:not-first:border-l"
-                >
-                  <span className="display text-3xl">{String(index + 1).padStart(2, "0")}</span>
-                  <p className="font-display text-lg font-medium tracking-[-0.02em]">{step.title}</p>
-                  <p className="text-sm text-mute">{step.body}</p>
+                <li key={step.title} className="flex flex-col gap-2 border-t-2 border-ink pt-4">
+                  <p className="display text-[22px]">
+                    {index + 1}. {step.title}
+                  </p>
+                  <p className="text-[15px] leading-relaxed text-mute">{step.body}</p>
                 </li>
               ))}
             </ol>
           </section>
 
           <section>
-            <SectionLabel n="02">What&apos;s included</SectionLabel>
-            <ul className="grid gap-px border border-ink bg-ink sm:grid-cols-2">
+            <SectionLabel>What&apos;s included</SectionLabel>
+            <ul className="grid gap-3 sm:grid-cols-2">
               {FEATURES.map((feature) => (
-                <li key={feature.title} className="flex flex-col gap-1 bg-paper p-5">
-                  <p className="font-display text-lg font-medium tracking-[-0.02em]">{feature.title}</p>
-                  <p className="text-sm text-mute">{feature.body}</p>
+                <li key={feature.title} className="sheet flex flex-col gap-1 p-5">
+                  <p className="display text-[22px]">{feature.title}</p>
+                  <p className="text-[15px] leading-relaxed text-mute">{feature.body}</p>
                 </li>
               ))}
             </ul>

@@ -20,12 +20,14 @@ export default async function IntakeSuccessPage({ params }: PageProps<"/intake/[
   return (
     <Shell>
       <main className="flex flex-1 flex-col justify-center gap-6 py-10">
-        <p className="label text-mute">Sent</p>
+        <p className="w-fit -rotate-4 rounded-xs border-2 border-verified px-2 py-0.5 text-xs font-bold tracking-[0.08em] text-verified uppercase">
+          Received
+        </p>
         <h1 className="display text-5xl">You&apos;re all set.</h1>
-        <p className="text-sm text-mute">
+        <p className="text-base text-mute">
           {business.name} has your intake form. A confirmation is on its way to your email.
         </p>
-        <p className="text-sm text-mute">
+        <p className="text-base text-mute">
           Need to change something, or add another pet? Contact{" "}
           {business.phone ? (
             <a className={link} href={`tel:${business.phone}`}>

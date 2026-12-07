@@ -56,7 +56,7 @@ export function SettingsForm({ business }: { business: BusinessSettings }) {
 
   return (
     <div className="flex flex-col gap-10">
-      <Panel n="01" title="Business profile" className="grid gap-4 sm:grid-cols-2">
+      <Panel title="Business profile" className="grid gap-4 sm:grid-cols-2">
         <Field htmlFor="name" label="Business name">
           <Input id="name" value={form.name} onChange={(event) => set("name", event.target.value)} />
         </Field>
@@ -86,13 +86,13 @@ export function SettingsForm({ business }: { business: BusinessSettings }) {
         </Field>
       </Panel>
 
-      <Panel n="02" title="Vaccinations you require" className="flex flex-col gap-4">
+      <Panel title="Vaccines you ask for" className="flex flex-col gap-4">
         <p className="text-sm text-mute">
           Only required types drive a pet&apos;s status and trigger reminders. Optional types are still collected and
           shown.
         </p>
 
-        <ul className="divide-y divide-rule border border-ink">
+        <ul className="divide-y divide-rule-soft rounded-md border border-rule bg-sheet">
           {form.vaxRequirements.length === 0 ? (
             <li className="p-4 text-sm text-mute">No vaccination types yet.</li>
           ) : null}
@@ -111,7 +111,7 @@ export function SettingsForm({ business }: { business: BusinessSettings }) {
               />
               <label htmlFor={`required-${index}`} className="flex-1 text-sm">
                 {requirement.name}
-                <span className="label ml-2 text-mute">{requirement.required ? "required" : "optional"}</span>
+                <span className="ml-2 text-sm text-mute">{requirement.required ? "required" : "optional"}</span>
               </label>
               <Button
                 type="button"

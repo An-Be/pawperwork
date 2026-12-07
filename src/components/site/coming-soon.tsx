@@ -41,7 +41,7 @@ export function ComingSoon({
         role="tooltip"
         id={id}
         className={cn(
-          "label pointer-events-none absolute z-10 whitespace-nowrap bg-ink px-2 py-1 text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100",
+          "pointer-events-none absolute z-10 whitespace-nowrap rounded-sm bg-ink px-2 py-1 text-xs font-semibold text-sheet opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100",
           side === "top" ? "bottom-full mb-2" : "top-full mt-2",
           align === "end" ? "right-0" : "left-1/2 -translate-x-1/2",
           open && "opacity-100",

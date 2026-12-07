@@ -4,8 +4,9 @@ import { appUrl } from "@/lib/format";
 /** The business's public intake link, ready to copy onto a counter card or text. */
 export function IntakeLink({ slug }: { slug: string }) {
   return (
-    <div className="flex flex-col gap-2">
-      <span className="label text-mute">Your intake link</span>
+    <div className="flex flex-col gap-1.5">
+      <span className="text-sm font-semibold">Your new client link</span>
+      <span className="text-sm text-mute">Text it to anyone booking for the first time.</span>
       <CopyField value={appUrl(`/intake/${slug}`)} />
     </div>
   );

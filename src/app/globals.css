@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
 /*
-  Monochrome system shared by every tiny tool: two voices (Space Grotesk for
-  display, Geist Mono for everything else), 1px ink borders, zero radius,
-  numbered section labels. Change tokens here, never hard-code colors.
+  Pawperwork's own look ("paper, not plastic"), replacing the template's
+  monochrome system. Source of truth: the Pawperwork design system
+  (https://claude.ai/artifact/UraizAiFLPkrrgQfMEJ5MQ). Two voices: Young Serif
+  for display, Public Sans for everything else. Warm paper backgrounds,
+  hairline rules, small corners, one manila folder tab per pet file.
+  Change tokens here, never hard-code colors.
 */
 @theme {
-  --color-ink: #000000;
-  --color-paper: #ffffff;
-  --color-mute: #555555;
-  --color-faint: #8a8a8a;
-  --color-wash: #f2f2f2;
-  /* Hairline for site chrome (the header rule). Content borders stay ink. */
-  --color-rule: #e5e5e5;
-  --color-line: #000000;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
+  /* Text and primary buttons. 14:1 on paper. */
+  --color-ink: #1b2333;
+  /* Page background: the desk. */
+  --color-paper: #f6f3ec;
+  /* Sheets that sit on the desk: cards, lists, file cards, inputs. */
+  --color-sheet: #fffdf8;
+  /* Wells inside a sheet: empty photo slots, thumbnails, notices. */
+  --color-wash: #f1ece0;
+  /* Secondary text. 5.6:1 on paper. */
+  --color-mute: #5a6172;
+  /* Placeholders and the edges of controls (inputs, secondary buttons, empty slots). 3.6:1 on sheet. */
+  --color-faint: #8f8160;
+  /* Hairlines between regions and around sheets. Decorative only. */
+  --color-rule: #ddd6c6;
+  /* Row dividers inside a sheet. */
+  --color-rule-soft: #ece6d8;
+  /* Folder tabs and the file-edge shadow. One tab per file; never a large fill. */
+  --color-manila: #e8d7a8;
+  --color-manila-edge: #cdb77c;
+  /* Status. Each also has its own stamp shape (see Stamp), so colour is never the only signal. */
+  --color-verified: #2e6b4f;
+  --color-alert: #a3262a;
+  --color-pending: #7a5b14;
+  /* Behind a pet with no photo yet. */
+  --color-pet-dog: #e8d7a8;
+  --color-pet-cat: #d9e2d3;
+  --color-pet-other: #ead9d2;
+
+  --font-display: var(--font-young-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* stamp 3, photo 4, sheet 6, primary phone button 8 */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* The manila edge under a pet's file card. The only shadow in the system. */
+  --shadow-file: 0 2px 0 var(--color-manila);
 }
 
 @layer base {
@@ -30,13 +57,12 @@
   body {
     background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-manila);
+    color: var(--color-ink);
   }
   :focus-visible {
     outline: 2px solid var(--color-ink);
@@ -50,23 +76,31 @@
     cursor: pointer;
   }
   dialog::backdrop {
-    background: rgb(0 0 0 / 0.4);
+    background: rgb(27 35 51 / 0.4);
   }
 }
 
-/* Uppercase mono micro-label: section labels, metadata, small actions. */
+/* Uppercase field name, as on a printed form: file-card fields, folder tabs, small metadata. */
 @utility label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
-  line-height: 1.4;
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-/* Tight display type for headlines and big numbers. */
+/* Serif display for page titles, screen questions and section headings. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+/* A sheet of paper on the desk. */
+@utility sheet {
+  background: var(--color-sheet);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
 }
