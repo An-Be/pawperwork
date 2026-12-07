@@ -13,9 +13,9 @@ export function ReviewStep({
   const { owner, pets, signatures } = draft;
   return (
     <div className="flex flex-col gap-4 text-sm">
-      <p className="font-display text-xl font-medium tracking-[-0.02em]">Almost there. Check it over and submit.</p>
+      <p className="display text-2xl">Almost there. Check it over and submit.</p>
 
-      <div className="flex flex-col gap-1 border border-ink p-5">
+      <div className="flex flex-col gap-1 sheet p-5">
         <p className="font-medium">
           {owner.firstName} {owner.lastName}
         </p>
@@ -27,7 +27,7 @@ export function ReviewStep({
         const provided = Object.entries(pet.vaccinations).filter(([, vax]) => isProvided(vax));
         const missing = missingRequired(pet, requirements);
         return (
-          <div key={pet.key} className="flex flex-col gap-2 border border-ink p-5">
+          <div key={pet.key} className="flex flex-col gap-2 sheet p-5">
             <p className="font-medium">
               {pet.name}{" "}
               <span className="font-normal text-mute">
@@ -47,7 +47,7 @@ export function ReviewStep({
               </ul>
             ) : null}
             {missing.length > 0 ? (
-              <p className="border-l-2 border-ink pl-3">
+              <p className="border-l-2 border-manila-edge pl-3">
                 Still missing: {missing.join(", ")}. You can submit now and send these later.
               </p>
             ) : null}
@@ -56,7 +56,7 @@ export function ReviewStep({
       })}
 
       {waivers.length > 0 ? (
-        <div className="flex flex-col gap-1 border border-ink p-5">
+        <div className="flex flex-col gap-1 sheet p-5">
           {waivers.map((waiver) => (
             <p key={waiver.id}>
               <span className="text-mute">

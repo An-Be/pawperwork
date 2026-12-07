@@ -40,7 +40,7 @@ export function Dialog({ open, onClose, title, description, children, className 
         if (e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        "m-auto w-[calc(100%-2rem)] max-w-md border border-ink bg-paper p-0 text-ink",
+        "m-auto w-[calc(100%-2rem)] max-w-md rounded-md border border-rule bg-sheet p-0 text-ink",
         className,
       )}
     >
@@ -49,7 +49,7 @@ export function Dialog({ open, onClose, title, description, children, className 
           <h2 id={titleId} className="display text-2xl">
             {title}
           </h2>
-          <button type="button" onClick={onClose} className="label text-mute hover:text-ink" aria-label="Close">
+          <button type="button" onClick={onClose} className="text-sm font-semibold text-mute underline underline-offset-4 hover:text-ink" aria-label="Close">
             Close
           </button>
         </div>

@@ -7,18 +7,21 @@ import { cn } from "@/lib/utils";
  * <Link href="/x" className={buttonVariants({ variant: "outline" })}>Go</Link>
  */
 export const buttonVariants = cva(
-  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap border font-mono uppercase tracking-[0.14em] transition-colors disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40",
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-md border font-sans font-semibold transition-colors disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40",
   {
     variants: {
       variant: {
-        primary: "border-ink bg-ink text-paper hover:border-mute hover:bg-mute active:bg-ink",
-        outline: "border-ink bg-paper text-ink hover:bg-wash active:bg-ink active:text-paper",
-        ghost: "border-transparent bg-transparent text-mute underline-offset-4 hover:text-ink hover:underline",
+        primary: "border-ink bg-ink text-sheet hover:bg-ink/90 active:bg-ink",
+        outline: "border-faint bg-transparent text-ink hover:bg-wash active:bg-rule",
+        /** The one green button: marking an uploaded record as checked. */
+        verify: "border-verified bg-verified text-sheet hover:brightness-110",
+        ghost: "border-transparent bg-transparent text-ink underline underline-offset-4 hover:text-mute",
       },
       size: {
-        lg: "h-14 px-6 text-[13px]",
-        md: "h-11 px-4 text-[12px]",
-        sm: "h-8 px-2 text-[11px]",
+        /** The bottom-of-screen action on phones. */
+        lg: "h-[54px] rounded-lg px-6 text-base",
+        md: "h-11 px-4 text-[15px]",
+        sm: "h-9 px-3 text-sm",
         icon: "size-11 p-0",
       },
       block: { true: "w-full" },

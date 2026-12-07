@@ -26,7 +26,7 @@ type SavedWaiver = Draft & { id: string; version: number; versionBumped: boolean
  * server-side; signatures already collected stay pinned to the version they
  * signed, which the client detail page shows.
  */
-export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
+export function WaiverEditor({ waivers }: { waivers: Waiver[] }) {
   const router = useRouter();
   const [drafts, setDrafts] = useState<Record<string, Partial<Draft>>>({});
   const [creating, setCreating] = useState(false);
@@ -95,20 +95,19 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
   return (
     <section className="flex flex-col gap-4">
       <SectionLabel
-        n={n}
         aside={
-          <button type="button" className="uppercase hover:text-ink" onClick={() => setCreating((v) => !v)}>
+          <button type="button" className="font-semibold text-ink underline-offset-4 hover:underline" onClick={() => setCreating((v) => !v)}>
             {creating ? "Cancel" : "Add waiver"}
           </button>
         }
       >
         Waivers
       </SectionLabel>
-      <p className="-mt-2 text-sm text-mute">Clients type their full name to sign each of these during intake.</p>
+      <p className="-mt-2 text-sm text-mute">Clients type their full name to sign each of these during intake. Markdown works for headings and lists.</p>
 
       {creating ? (
-        <div className="flex flex-col gap-4 border-2 border-ink p-5">
-          <p className="font-display text-lg font-medium tracking-[-0.02em]">New waiver</p>
+        <div className="sheet flex flex-col gap-4 p-5">
+          <p className="display text-[22px]">New waiver</p>
           <Field htmlFor="new-title" label="Title">
             <Input
               id="new-title"
@@ -117,7 +116,7 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
               placeholder="Grooming consent"
             />
           </Field>
-          <Field htmlFor="new-body" label="Text (markdown)">
+          <Field htmlFor="new-body" label="What clients agree to">
             <Textarea
               id="new-body"
               rows={10}
@@ -136,7 +135,7 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
       ) : null}
 
       {waivers.length === 0 && !creating ? (
-        <p className="border border-dashed border-ink p-8 text-center text-sm text-mute">
+        <p className="rounded-md border-[1.5px] border-dashed border-faint p-8 text-center text-sm text-mute">
           No waivers yet. Clients skip the signing step until you add one.
         </p>
       ) : null}
@@ -145,12 +144,12 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
         const draft = draftOf(waiver);
         const dirty = draft.title !== waiver.title || draft.bodyMarkdown !== waiver.bodyMarkdown;
         return (
-          <div key={waiver.id} className="flex flex-col gap-4 border border-ink p-5">
+          <div key={waiver.id} className="flex flex-col gap-4 sheet p-5">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="font-display text-lg font-medium tracking-[-0.02em]">{waiver.title}</p>
-              <span className="label border border-ink px-2 py-0.5">v{waiver.version}</span>
-              <span className="label text-mute">
-                {waiver.signatureCount} signature{waiver.signatureCount === 1 ? "" : "s"}
+              <p className="display text-[22px]">{waiver.title}</p>
+              <span className="rounded-xs border border-rule px-2 py-0.5 text-xs font-semibold text-mute">Version {waiver.version}</span>
+              <span className="text-sm text-mute">
+                signed by {waiver.signatureCount} client{waiver.signatureCount === 1 ? "" : "s"}
               </span>
             </div>
             <Field htmlFor={`title-${waiver.id}`} label="Title">
@@ -160,7 +159,7 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
                 onChange={(event) => setDraft(waiver.id, { title: event.target.value })}
               />
             </Field>
-            <Field htmlFor={`body-${waiver.id}`} label="Text (markdown)">
+            <Field htmlFor={`body-${waiver.id}`} label="What clients agree to">
               <Textarea
                 id={`body-${waiver.id}`}
                 rows={12}
@@ -170,7 +169,7 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
             </Field>
             <div className="flex flex-wrap items-center gap-3">
               <Button onClick={() => save(waiver)} disabled={!dirty || busy === waiver.id}>
-                {busy === waiver.id ? "Saving…" : `Save as v${waiver.version + 1}`}
+                {busy === waiver.id ? "Saving…" : `Save as version ${waiver.version + 1}`}
               </Button>
               {waiver.signatureCount === 0 ? (
                 <Button variant="ghost" size="sm" onClick={() => remove(waiver)} disabled={busy === waiver.id}>
@@ -179,9 +178,11 @@ export function WaiverEditor({ n, waivers }: { n: string; waivers: Waiver[] }) {
               ) : null}
             </div>
             {dirty ? (
-              <p className="text-xs text-mute">
-                Saving bumps the version. Signatures already collected stay on v{waiver.version} and keep their original
-                text hash.
+              <p className="rounded-md bg-wash px-4 py-3 text-sm leading-relaxed">
+                Saving makes this version {waiver.version + 1}.{" "}
+                {waiver.signatureCount > 0
+                  ? `The ${waiver.signatureCount} client${waiver.signatureCount === 1 ? " who" : "s who"} signed version ${waiver.version} keep${waiver.signatureCount === 1 ? "s" : ""} their signature, pinned to the exact text they signed.`
+                  : "Nobody has signed it yet."}
               </p>
             ) : null}
           </div>

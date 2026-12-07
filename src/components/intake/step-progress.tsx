@@ -6,10 +6,10 @@ export function StepProgress({ steps, current }: { steps: readonly string[]; cur
     <div className="flex flex-col gap-2">
       <div className="flex gap-1" aria-hidden>
         {steps.map((name, index) => (
-          <span key={name} className={cn("h-1.5 flex-1", index <= current ? "bg-ink" : "bg-rule")} />
+          <span key={name} className={cn("h-1.5 flex-1 rounded-full", index <= current ? "bg-ink" : "bg-rule")} />
         ))}
       </div>
-      <p className="label text-mute">
+      <p className="text-sm text-mute">
         Step {current + 1} of {steps.length} · {steps[current]}
       </p>
     </div>

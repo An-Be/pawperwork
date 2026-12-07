@@ -19,8 +19,8 @@ export const site = {
   tagline: "Pet paperwork, handled.",
   /** Footer credit link. */
   author: { name: "Andrea", url: "https://andreaberrocal.com" },
-  /** Browser UI color. Paper white keeps the monochrome look. */
-  themeColor: "#ffffff",
+  /** Browser UI color: the paper background. */
+  themeColor: "#f6f3ec",
   /**
    * The landing page is meant to be found. Pages that shouldn't be indexed
    * (intake forms, the dashboard) opt out on their own: per-page `robots`

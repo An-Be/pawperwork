@@ -5,9 +5,9 @@ import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import { ComingSoon } from "@/components/site/coming-soon";
 import { site } from "@/config/site";
 
-// Type and color come from the header's nav slot. Buttons reset text-transform, so restate uppercase.
-const navLink = "uppercase hover:text-ink";
-const navStrong = "uppercase text-ink hover:text-mute";
+// Type and color come from the header's nav slot.
+const navLink = "hover:text-ink";
+const navStrong = "font-semibold text-ink hover:text-mute";
 
 /**
  * Header controls for public pages: sign in / sign up when signed out, the
