@@ -14,7 +14,7 @@ export function AuditTimeline({ entries, emptyLabel }: { entries: AuditLogEntry[
           <li key={entry.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
             <Icon className="size-4 shrink-0 text-mute" aria-hidden />
             <p className="min-w-0 flex-1 truncate text-sm">{label}</p>
-            <span className="label shrink-0 text-mute">{formatDate(entry.createdAt)}</span>
+            <span className="shrink-0 text-sm text-mute">{formatDate(entry.createdAt)}</span>
           </li>
         );
       })}

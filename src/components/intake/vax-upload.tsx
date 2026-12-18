@@ -73,7 +73,7 @@ export function VaxUpload({
               href={documentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="label underline underline-offset-4"
+              className="text-sm font-semibold underline underline-offset-4"
             >
               View
             </a>

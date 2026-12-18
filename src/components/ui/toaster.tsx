@@ -32,8 +32,8 @@ function ToastRow({ toast }: { toast: ToastItem }) {
       type="button"
       onClick={() => dismiss(toast.id)}
       className={cn(
-        "label pointer-events-auto max-w-md border border-ink px-4 py-3 text-left",
-        toast.tone === "error" ? "bg-paper text-ink border-2" : "bg-ink text-paper",
+        "pointer-events-auto max-w-md rounded-md border px-4 py-3 text-left text-sm font-semibold",
+        toast.tone === "error" ? "border-2 border-alert bg-sheet text-alert" : "border-ink bg-ink text-sheet",
       )}
     >
       {toast.message}

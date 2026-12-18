@@ -3,7 +3,6 @@ import { shadcn } from "@clerk/ui/themes";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { GeistMono } from "geist/font/mono";
 import { connection } from "next/server";
 import { PostHogIdentify } from "@/components/site/posthog-identify";
 import { Toaster } from "@/components/ui/toaster";
@@ -13,10 +12,18 @@ import "./globals.css";
 import "./clerk-theme.css";
 
 // Fonts are bundled locally so builds never depend on Google Fonts being reachable.
-const spaceGrotesk = localFont({
-  src: "./fonts/SpaceGrotesk-Variable.woff2",
-  weight: "300 700",
-  variable: "--font-space-grotesk",
+// Both SIL Open Font License 1.1 (from @fontsource).
+const youngSerif = localFont({
+  src: "./fonts/YoungSerif-Regular.woff2",
+  weight: "400",
+  variable: "--font-young-serif",
+  display: "swap",
+});
+
+const publicSans = localFont({
+  src: "./fonts/PublicSans-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-public-sans",
   display: "swap",
 });
 
@@ -45,7 +52,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   );
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${youngSerif.variable} ${publicSans.variable}`}>
       <body className="flex min-h-dvh flex-col">
         {/*
           Conditional because ClerkProvider throws without a publishable key,
@@ -57,7 +64,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           the CSP nonce (src/lib/clerk-csp.ts). Without it, a strict CSP blocks clerk-js.
         */}
         {isClerkConfigured() ? (
-          <ClerkProvider dynamic appearance={{ theme: shadcn, variables: { borderRadius: "0px" } }}>
+          <ClerkProvider dynamic appearance={{ theme: shadcn, variables: { borderRadius: "6px" } }}>
             {content}
             <PostHogIdentify />
           </ClerkProvider>

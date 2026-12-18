@@ -24,7 +24,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           <>
             <nav aria-label="Dashboard" className="flex items-center gap-4">
               {NAV.map((item) => (
-                <Link key={item.href} href={item.href} className="hover:text-ink">
+                <Link key={item.href} href={item.href} className="font-semibold text-ink underline-offset-4 hover:underline">
                   {item.label}
                 </Link>
               ))}

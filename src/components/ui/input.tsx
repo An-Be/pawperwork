@@ -3,17 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const inputVariants = cva(
-  "w-full border border-ink bg-paper text-ink placeholder:text-faint focus-visible:outline-offset-[-3px] disabled:bg-wash disabled:text-mute aria-invalid:border-2",
+  "w-full rounded-md border-[1.5px] border-faint bg-sheet text-ink placeholder:text-faint disabled:bg-wash disabled:text-mute aria-invalid:border-alert",
   {
     variants: {
       variant: {
         // 16px on mobile so iOS Safari doesn't zoom on focus.
-        mono: "h-11 px-3 font-mono text-base sm:text-sm",
-        // Big headline input for the one field a screen is about (names, titles).
-        display: "h-14 px-4 font-display text-[22px] font-medium tracking-[-0.02em]",
+        // 16px everywhere: iOS Safari zooms on anything smaller.
+        default: "h-12 px-3.5 text-base",
+        // Big serif input for the one field a screen is about (names, titles, signatures).
+        display: "h-14 rounded-none border-0 border-b-2 border-ink bg-transparent px-0.5 font-display text-2xl",
       },
     },
-    defaultVariants: { variant: "mono" },
+    defaultVariants: { variant: "default" },
   },
 );
 

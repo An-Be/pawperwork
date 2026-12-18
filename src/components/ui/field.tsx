@@ -19,12 +19,12 @@ export function Field({ htmlFor, label, hint, error, className, children }: Fiel
   const desc = error ?? hint;
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={htmlFor} className="label">
+      <label htmlFor={htmlFor} className="text-sm font-semibold">
         {label}
       </label>
       {children}
       {desc ? (
-        <p id={`${htmlFor}-desc`} className={cn("text-xs", error ? "text-ink" : "text-mute")} role={error ? "alert" : undefined}>
+        <p id={`${htmlFor}-desc`} className={cn("text-sm", error ? "font-semibold text-alert" : "text-mute")} role={error ? "alert" : undefined}>
           {desc}
         </p>
       ) : null}

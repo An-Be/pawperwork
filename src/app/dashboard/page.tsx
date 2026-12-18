@@ -3,6 +3,7 @@ import { IntakeLink } from "@/components/dashboard/intake-link";
 import { Panel } from "@/components/dashboard/panel";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { requireBusiness } from "@/lib/server/auth";
 import { getOverview } from "@/lib/server/queries";
 
@@ -17,23 +18,26 @@ export default async function DashboardPage() {
   const business = await requireBusiness();
   const overview = await getOverview(business.id);
 
+  // Each count wears the stamp shape of its status (see VaxStatusTag):
+  // solid for things that block a visit, dashed for things that are coming up.
   const counts = [
-    { label: "Expired", value: overview.expired, hint: "pets with a required vaccination past its expiry date" },
-    { label: "Expiring soon", value: overview.expiring, hint: "pets with a required vaccination due within 30 days" },
-    { label: "Missing", value: overview.missing, hint: "pets with no record on file, or one with no expiry date" },
+    { label: "Expired", value: overview.expired, hint: "pets with a required vaccine past its date", stamp: "solid" },
+    { label: "Expiring soon", value: overview.expiring, hint: "pets with a required vaccine due within 30 days", stamp: "dashed" },
+    { label: "Missing", value: overview.missing, hint: "pets with no record on file, or one with no expiry date", stamp: "solid" },
     {
       label: "Unsigned waivers",
       value: overview.clientsWithUnsignedWaivers,
       hint: "clients who haven't signed every waiver",
+      stamp: "solid",
     },
-  ];
+  ] as const;
 
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
         <div>
-          <span className="label text-mute">{business.name}</span>
-          <h1 className="display text-4xl">Overview</h1>
+          <span className="text-sm text-mute">{business.name}</span>
+          <h1 className="display text-[34px]">Overview</h1>
           <p className="mt-2 text-sm text-mute">
             {plural(overview.totalClients, "client")} · {plural(overview.totalPets, "pet")}
           </p>
@@ -42,19 +46,30 @@ export default async function DashboardPage() {
       </div>
 
       <section>
-        <ul className="grid grid-cols-2 gap-px border border-ink bg-ink lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {counts.map((count) => (
-            <li key={count.label} className="flex flex-col gap-2 bg-paper p-5">
-              <span className="label text-mute">{count.label}</span>
+            <li key={count.label} className="sheet flex flex-col gap-3 p-5">
+              <span
+                className={cn(
+                  "self-start rounded-xs border-2 px-2.5 py-1 text-[13px] font-bold leading-4",
+                  count.value === 0
+                    ? "border-rule text-mute"
+                    : count.stamp === "dashed"
+                      ? "border-dashed border-pending text-pending"
+                      : "border-alert text-alert",
+                )}
+              >
+                {count.label}
+              </span>
               <span className="display text-5xl">{count.value}</span>
-              <span className="text-xs text-mute">{count.hint}</span>
+              <span className="text-sm text-mute">{count.hint}</span>
             </li>
           ))}
         </ul>
       </section>
 
       {overview.unverified > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-ink px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-dashed border-pending bg-sheet px-4 py-3">
           <p className="text-sm">
             {plural(overview.unverified, "uploaded record")} not yet checked against the certificate.
           </p>
@@ -64,7 +79,7 @@ export default async function DashboardPage() {
         </div>
       ) : null}
 
-      <Panel n="01" title="Recent intakes">
+      <Panel title="Recent intakes">
         {overview.recentIntakes.length === 0 ? (
           <p className="text-sm text-mute">No intakes yet. Share your intake link to get the first one.</p>
         ) : (
@@ -74,13 +89,13 @@ export default async function DashboardPage() {
                 <div className="min-w-0 flex-1">
                   <Link
                     href={`/dashboard/clients/${intake.id}`}
-                    className="font-display text-lg font-medium tracking-[-0.02em] underline-offset-4 hover:underline"
+                    className="text-base font-bold underline-offset-4 hover:underline"
                   >
                     {intake.name}
                   </Link>
                   <p className="truncate text-sm text-mute">{intake.petNames.join(", ") || "No pets"}</p>
                 </div>
-                <span className="label shrink-0 text-mute">{formatDate(intake.createdAt)}</span>
+                <span className="shrink-0 text-sm text-mute">{formatDate(intake.createdAt)}</span>
               </li>
             ))}
           </ul>

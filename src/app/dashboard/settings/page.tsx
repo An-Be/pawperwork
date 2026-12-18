@@ -25,9 +25,9 @@ export default async function SettingsPage() {
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
         <div>
-          <span className="label text-mute">{business.name}</span>
-          <h1 className="display text-4xl">Settings</h1>
-          <p className="mt-2 text-sm text-mute">Your profile, which vaccinations you require, and your waivers.</p>
+          <span className="text-sm text-mute">{business.name}</span>
+          <h1 className="display text-[34px]">Settings</h1>
+          <p className="mt-2 text-[15px] text-mute">Your profile, which vaccines you ask for, and your waivers.</p>
         </div>
         <IntakeLink slug={business.slug} />
       </div>
@@ -44,7 +44,7 @@ export default async function SettingsPage() {
       />
 
       <WaiverEditor
-        n="03"
+       
         waivers={waivers.map((waiver) => ({
           id: waiver.id,
           title: waiver.title,
@@ -54,7 +54,7 @@ export default async function SettingsPage() {
         }))}
       />
 
-      <Panel n="04" title="Recent changes">
+      <Panel title="Recent changes">
         <AuditTimeline entries={activity} emptyLabel="No changes recorded yet." />
       </Panel>
     </div>

@@ -10,12 +10,12 @@ export function VerifyButton({ vaccinationId, verified }: { vaccinationId: strin
       path={`/api/vaccinations/${vaccinationId}/verify`}
       method="PATCH"
       body={{ verified: !verified }}
-      label={verified ? "Unverify" : "Verify"}
+      label={verified ? "Undo verify" : "Stamp verified"}
       pendingLabel="Saving…"
       successMessage={verified ? "Marked unverified" : "Record verified"}
       failureMessage="Couldn't update that record"
       refresh
-      variant={verified ? "ghost" : "outline"}
+      variant={verified ? "ghost" : "verify"}
       size="sm"
     />
   );

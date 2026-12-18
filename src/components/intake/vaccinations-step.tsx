@@ -1,3 +1,4 @@
+import { PetFile } from "@/components/pets/pet-file";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { PetDraft, VaxDraft } from "@/lib/intake-draft";
@@ -24,21 +25,21 @@ export function VaccinationsStep({
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       {pets.map((pet) => (
-        <div key={pet.key} className="flex flex-col gap-5 border border-ink p-5">
-          <p className="font-display text-lg font-medium tracking-[-0.02em]">{pet.name || "This pet"}</p>
+        <PetFile key={pet.key} tab={pet.name.trim() || "This pet"} label={`${pet.name.trim() || "This pet"}'s vaccines`}>
+          <div className="flex flex-col gap-5 p-5">
           {requirements.map((requirement) => {
             const draft = pet.vaccinations[requirement.name] ?? EMPTY;
             const id = (field: string) => `${field}-${pet.key}-${requirement.name}`;
             return (
               <div
                 key={requirement.name}
-                className="flex flex-col gap-3 border-t border-rule pt-4 first:border-0 first:pt-0"
+                className="flex flex-col gap-3 border-t border-rule-soft pt-4 first:border-0 first:pt-0"
               >
-                <p className="text-sm font-medium">
+                <p className="font-bold">
                   {requirement.name}
-                  <span className="label ml-2 text-mute">{requirement.required ? "required" : "optional"}</span>
+                  <span className="ml-2 text-sm text-mute">{requirement.required ? "required" : "optional"}</span>
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Field htmlFor={id("given")} label="Date given">
@@ -66,7 +67,8 @@ export function VaccinationsStep({
               </div>
             );
           })}
-        </div>
+          </div>
+        </PetFile>
       ))}
     </div>
   );

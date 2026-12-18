@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input, inputVariants } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { PetFile } from "@/components/pets/pet-file";
 import { SPECIES, type PetDraft } from "@/lib/intake-draft";
 
 /** One pet's profile on the "Your pets" step. */
@@ -19,9 +20,11 @@ export function PetFields({
 }) {
   const id = (field: string) => `${field}-${pet.key}`;
   return (
-    <div className="flex flex-col gap-4 border border-ink p-5">
+    // The pet's file fills in as the owner types: the tab picks up the name.
+    <PetFile tab={pet.name.trim() || `Pet ${index + 1}`}>
+      <div className="flex flex-col gap-4 p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-display text-lg font-medium tracking-[-0.02em]">{pet.name || `Pet ${index + 1}`}</p>
+        <p className="display text-[22px]">{pet.name.trim() || `Pet ${index + 1}`}</p>
         {onRemove ? (
           <Button type="button" variant="ghost" size="sm" onClick={onRemove}>
             Remove
@@ -93,6 +96,7 @@ export function PetFields({
           onChange={(e) => onChange({ medicalNotes: e.target.value })}
         />
       </Field>
-    </div>
+      </div>
+    </PetFile>
   );
 }

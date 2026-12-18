@@ -19,8 +19,8 @@ export function WaiversStep({
   return (
     <div className="flex flex-col gap-4">
       {waivers.map((waiver) => (
-        <div key={waiver.id} className="flex flex-col gap-4 border border-ink p-5">
-          <p className="font-display text-lg font-medium tracking-[-0.02em]">{waiver.title}</p>
+        <div key={waiver.id} className="flex flex-col gap-4 sheet p-5">
+          <p className="display text-[22px]">{waiver.title}</p>
           <div className="max-h-64 overflow-y-auto border border-rule bg-wash p-3 text-sm [&_h2]:mt-3 [&_h2]:font-semibold [&_p]:mt-2 [&_strong]:font-semibold">
             <Markdown>{waiver.bodyMarkdown}</Markdown>
           </div>
